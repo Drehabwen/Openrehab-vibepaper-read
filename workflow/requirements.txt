@@ -1,0 +1,5 @@
+
+pdfplumber&gt;=0.11.0
+PyMuPDF&gt;=1.23.0
+Pillow&gt;=10.0.0
+

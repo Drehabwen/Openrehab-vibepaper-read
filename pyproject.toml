@@ -1,0 +1,58 @@
+
+[build-system]
+requires = ["setuptools&gt;=60.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2md-workflow"
+version = "0.1.0"
+description = "A componentized PDF to Markdown conversion workflow"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = "&gt;=3.8"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["pdf", "markdown", "conversion", "academic", "papers"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Text Processing",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "PyMuPDF&gt;=1.23.0",
+    "pdfplumber&gt;=0.10.0",
+    "PyYAML&gt;=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest&gt;=7.0",
+    "black&gt;=23.0",
+    "flake8&gt;=6.0",
+]
+
+[project.scripts]
+pdf2md = "pdf2md_workflow.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/pdf2md-workflow"
+Documentation = "https://pdf2md-workflow.readthedocs.io/"
+Repository = "https://github.com/yourusername/pdf2md-workflow"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pdf2md_workflow*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310']
+

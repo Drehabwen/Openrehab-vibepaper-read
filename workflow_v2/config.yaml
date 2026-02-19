@@ -1,0 +1,37 @@
+
+# PDF转Markdown工作流配置文件 (v2.0)
+
+# 输入输出配置
+input:
+  directories:
+    - "../综述类"
+    - "../实验类"
+  recursive: false
+  file_pattern: "*.pdf"
+
+output:
+  base_dir: "./output"
+  preserve_structure: true
+  images_dir: "./output/images"
+  logs_dir: "./logs"
+
+processing:
+  extract_text: true
+  extract_tables: true
+  extract_images: false
+  skip_existing: true
+  max_file_size_mb: 50
+  extractor: "pymupdf"
+
+formatting:
+  include_basic_info: true
+  table_format: "markdown"
+  image_path_format: "relative"
+  clean_headers: true
+  clean_footers: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  save_to_file: true
+

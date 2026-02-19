@@ -1,0 +1,52 @@
+
+# PDF转Markdown工作流配置文件
+
+# 输入输出配置
+input:
+  # 要处理的PDF文件目录
+  directories:
+    - "../综述类"
+    - "../实验类"
+  # 是否递归处理子目录
+  recursive: false
+  # PDF文件模式
+  file_pattern: "*.pdf"
+
+output:
+  # 输出目录
+  base_dir: "./output"
+  # 是否保持原目录结构
+  preserve_structure: true
+  # 图片保存目录
+  images_dir: "./output/images"
+  # 日志目录
+  logs_dir: "./logs"
+
+# 处理配置
+processing:
+  # 提取文本
+  extract_text: true
+  # 提取表格
+  extract_tables: true
+  # 提取图片 (需要 PyMuPDF)
+  extract_images: false
+  # 跳过已存在的文件
+  skip_existing: true
+  # 最大文件大小 (MB)
+  max_file_size: 50
+
+# 格式化配置
+formatting:
+  # 添加基本信息
+  include_basic_info: true
+  # 表格格式: markdown, csv
+  table_format: "markdown"
+  # 图片引用格式: relative, absolute
+  image_path_format: "relative"
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  save_to_file: true
+
